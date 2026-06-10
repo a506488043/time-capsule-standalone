@@ -1,0 +1,969 @@
+/**
+ * 物品管理列表样式优化
+ * 
+ * @package Time Capsule Standalone
+ * @since 1.0.0
+ */
+
+/* 卡片容器样式 */
+.act-card {
+    background: #fff;
+    border: 1px solid #e2e4e7;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.act-card + .act-card {
+    margin-top: 0;
+}
+
+/* ========================================
+   表单布局 - 添加/编辑物品 (tc-form-grid)
+   ======================================== */
+.tc-item-form {
+    max-width: 100% !important;
+}
+
+.tc-form-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 24px !important;
+    margin-bottom: 32px !important;
+    align-items: start !important;
+}
+
+.tc-form-section {
+    background: #f9f9fb !important;
+    border-radius: 10px !important;
+    padding: 24px !important;
+    border: 1px solid #e5e5e7 !important;
+}
+
+.tc-form-section h3 {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    color: #1d1d1f !important;
+    margin: 0 0 20px !important;
+    padding-bottom: 12px !important;
+    border-bottom: 1px solid #e5e5e7 !important;
+}
+
+.tc-field-group {
+    margin-bottom: 20px !important;
+    position: relative !important;
+}
+
+.tc-field-group:last-child {
+    margin-bottom: 0 !important;
+}
+
+.tc-field-group label {
+    display: block !important;
+    font-weight: 600 !important;
+    color: #1d1d1f !important;
+    margin-bottom: 8px !important;
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+}
+
+.tc-field-group .required {
+    color: #ff3b30 !important;
+    font-weight: 700 !important;
+}
+
+.tc-field-group input[type="text"],
+.tc-field-group input[type="number"],
+.tc-field-group input[type="email"],
+.tc-field-group input[type="url"],
+.tc-field-group input[type="password"],
+.tc-field-group input[type="date"],
+.tc-field-group select,
+.tc-field-group textarea {
+    display: block !important;
+    width: 100% !important;
+    padding: 10px 12px !important;
+    border: 1px solid #d2d2d7 !important;
+    border-radius: 6px !important;
+    font-size: 14px !important;
+    color: #1d1d1f !important;
+    background: white !important;
+    font-family: inherit !important;
+    box-sizing: border-box !important;
+    height: 42px !important;
+    line-height: 20px !important;
+    margin: 0 !important;
+}
+
+.tc-field-group select {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 12px center !important;
+    background-size: 12px !important;
+    padding-right: 36px !important;
+    cursor: pointer !important;
+}
+
+.tc-field-group textarea {
+    height: auto !important;
+    min-height: 90px !important;
+    resize: vertical !important;
+}
+
+.tc-field-group input:focus,
+.tc-field-group select:focus,
+.tc-field-group textarea:focus {
+    outline: none !important;
+    border-color: #2271b1 !important;
+    box-shadow: 0 0 0 2px rgba(34, 113, 177, 0.15) !important;
+}
+
+/* 输入框组 */
+.tc-input-group {
+    display: flex !important;
+    gap: 8px !important;
+    align-items: center !important;
+    width: 100% !important;
+    max-width: 300px !important;
+}
+
+.tc-input-group input {
+    flex: 1 !important;
+    min-width: 0 !important;
+}
+
+.tc-input-group select {
+    width: 80px !important;
+    flex-shrink: 0 !important;
+}
+
+/* 单位标签 */
+.tc-field-group .field-unit {
+    position: absolute !important;
+    right: 12px !important;
+    bottom: 12px !important;
+    color: #86868b !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    pointer-events: none !important;
+}
+
+/* 表单提示文字 */
+.tc-field-group .tc-field-hint {
+    display: block !important;
+    font-size: 12px !important;
+    color: #86868b !important;
+    margin-top: 6px !important;
+    line-height: 1.4 !important;
+}
+
+/* 响应式 */
+@media screen and (max-width: 1024px) {
+    .tc-form-grid {
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;
+    }
+}
+
+/* ========================================
+   表单布局 - 添加/编辑物品 (form-table)
+   ======================================== */
+.act-card .form-table,
+.time-capsule-admin .form-table,
+#wpbody-content .act-card .form-table {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    width: 100% !important;
+    margin-top: 0 !important;
+}
+
+.act-card .form-table tr,
+.time-capsule-admin .form-table tr,
+#wpbody-content .act-card .form-table tr {
+    display: block !important;
+    margin-bottom: 20px !important;
+    padding-bottom: 20px !important;
+    border-bottom: 1px solid #f0f0f1 !important;
+}
+
+.act-card .form-table tr:last-child,
+.time-capsule-admin .form-table tr:last-child,
+#wpbody-content .act-card .form-table tr:last-child {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+    border-bottom: none !important;
+}
+
+.act-card .form-table th,
+.time-capsule-admin .form-table th,
+#wpbody-content .act-card .form-table th {
+    display: block !important;
+    width: 100% !important;
+    padding: 0 0 10px 0 !important;
+    font-weight: 600 !important;
+    color: #1d2327 !important;
+    text-align: left !important;
+    box-sizing: border-box !important;
+}
+
+.act-card .form-table th label,
+.time-capsule-admin .form-table th label,
+#wpbody-content .act-card .form-table th label {
+    display: inline-block !important;
+    line-height: 1.5 !important;
+    margin: 0 !important;
+}
+
+.act-card .form-table td,
+.time-capsule-admin .form-table td,
+#wpbody-content .act-card .form-table td {
+    display: block !important;
+    width: 100% !important;
+    padding: 0 !important;
+    vertical-align: top !important;
+    box-sizing: border-box !important;
+}
+
+.act-card .form-table input[type="text"],
+.act-card .form-table input[type="number"],
+.act-card .form-table input[type="email"],
+.act-card .form-table input[type="url"],
+.act-card .form-table input[type="password"],
+.act-card .form-table input[type="date"],
+.act-card .form-table textarea,
+.act-card .form-table select,
+.time-capsule-admin .form-table input[type="text"],
+.time-capsule-admin .form-table input[type="number"],
+.time-capsule-admin .form-table input[type="email"],
+.time-capsule-admin .form-table input[type="url"],
+.time-capsule-admin .form-table input[type="password"],
+.time-capsule-admin .form-table input[type="date"],
+.time-capsule-admin .form-table textarea,
+.time-capsule-admin .form-table select,
+#wpbody-content .act-card .form-table input[type="text"],
+#wpbody-content .act-card .form-table input[type="number"],
+#wpbody-content .act-card .form-table input[type="email"],
+#wpbody-content .act-card .form-table input[type="url"],
+#wpbody-content .act-card .form-table input[type="password"],
+#wpbody-content .act-card .form-table input[type="date"],
+#wpbody-content .act-card .form-table textarea,
+#wpbody-content .act-card .form-table select {
+    display: block !important;
+    width: 100% !important;
+    max-width: 400px !important;
+    border-radius: 6px !important;
+    border: 1px solid #d1d5db !important;
+    padding: 10px 12px !important;
+    font-size: 14px !important;
+    height: 42px !important;
+    line-height: 20px !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    background: #fff !important;
+}
+
+.act-card .form-table input[type="date"],
+.time-capsule-admin .form-table input[type="date"],
+#wpbody-content .act-card .form-table input[type="date"] {
+    max-width: 200px !important;
+}
+
+.act-card .form-table select,
+.time-capsule-admin .form-table select,
+#wpbody-content .act-card .form-table select {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 12px center !important;
+    background-size: 12px !important;
+    padding-right: 36px !important;
+    max-width: 300px !important;
+}
+
+.act-card .form-table textarea,
+.time-capsule-admin .form-table textarea,
+#wpbody-content .act-card .form-table textarea {
+    height: auto !important;
+    min-height: 100px !important;
+    resize: vertical !important;
+    max-width: 500px !important;
+}
+
+.act-card .form-table input:focus,
+.act-card .form-table textarea:focus,
+.act-card .form-table select:focus,
+.time-capsule-admin .form-table input:focus,
+.time-capsule-admin .form-table textarea:focus,
+.time-capsule-admin .form-table select:focus,
+#wpbody-content .act-card .form-table input:focus,
+#wpbody-content .act-card .form-table textarea:focus,
+#wpbody-content .act-card .form-table select:focus {
+    border-color: #2271b1 !important;
+    box-shadow: 0 0 0 2px rgba(34, 113, 177, 0.15) !important;
+    outline: none !important;
+}
+
+.act-card .form-table .description,
+.time-capsule-admin .form-table .description,
+#wpbody-content .act-card .form-table .description {
+    color: #6b7280 !important;
+    font-size: 12px !important;
+    margin-top: 8px !important;
+    line-height: 1.4 !important;
+    display: block !important;
+}
+
+.act-card .form-table .regular-text,
+.time-capsule-admin .form-table .regular-text,
+#wpbody-content .act-card .form-table .regular-text {
+    width: 100% !important;
+    max-width: 400px !important;
+}
+
+.act-card .form-table .large-text,
+.time-capsule-admin .form-table .large-text,
+#wpbody-content .act-card .form-table .large-text {
+    width: 100% !important;
+    max-width: 500px !important;
+}
+
+.act-card .form-table .required,
+.time-capsule-admin .form-table .required,
+#wpbody-content .act-card .form-table .required {
+    color: #d63638 !important;
+    margin-left: 2px !important;
+}
+
+/* 表单标题 */
+.act-card h3,
+.time-capsule-admin h3 {
+    margin-top: 28px !important;
+    margin-bottom: 20px !important;
+    padding-bottom: 10px !important;
+    border-bottom: 1px solid #e5e5e7 !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    color: #1d2327 !important;
+}
+
+.act-card h3:first-child,
+.time-capsule-admin h3:first-child {
+    margin-top: 0 !important;
+}
+
+/* ========================================
+   筛选栏
+   ======================================== */
+.tc-filter-bar {
+    background: #fff;
+    border: 1px solid #e2e4e7;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.tc-filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.tc-filter-row select,
+.tc-filter-row input[type="text"] {
+    height: 36px;
+    line-height: 36px;
+    padding: 0 12px;
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+    font-size: 13px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-sizing: border-box;
+}
+
+.tc-filter-row select {
+    appearance: auto;
+    -webkit-appearance: menulist;
+    padding-right: 12px;
+    background: #fff;
+}
+
+.tc-filter-row select:focus,
+.tc-filter-row input[type="text"]:focus {
+    border-color: #2271b1;
+    box-shadow: 0 0 0 2px rgba(34, 113, 177, 0.15);
+    outline: none;
+}
+
+.tc-filter-row input[type="text"] {
+    width: 220px;
+}
+
+.tc-filter-actions {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.tc-filter-actions .button,
+.tc-filter-actions .button-primary {
+    height: 36px;
+    line-height: 34px;
+    padding: 0 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.tc-filter-actions .button:hover {
+    background: #f6f7f7;
+    border-color: #93969f;
+}
+
+.tc-filter-actions .button-primary {
+    background: #2271b1;
+    border-color: #2271b1;
+    color: #fff;
+}
+
+.tc-filter-actions .button-primary:hover {
+    background: #135e96;
+    border-color: #135e96;
+}
+
+/* ========================================
+   统计条
+   ======================================== */
+.tc-stats-bar {
+    background: #f0f6fc;
+    border: 1px solid #c5d9ed;
+    border-radius: 6px;
+    padding: 8px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: #2271b1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tc-stats-bar strong {
+    font-size: 15px;
+    color: #135e96;
+}
+
+/* ========================================
+   表格
+   ======================================== */
+.tc-items-table {
+    border: 1px solid #e2e4e7;
+    border-radius: 8px;
+    border-spacing: 0;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    margin-top: 0;
+}
+
+.tc-items-table thead th {
+    background: #f6f7f7;
+    border-bottom: 2px solid #e2e4e7;
+    color: #1d2327;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 14px 16px;
+    white-space: nowrap;
+}
+
+.tc-items-table tbody td {
+    padding: 14px 16px;
+    vertical-align: middle;
+    border-bottom: 1px solid #f0f0f1;
+    font-size: 13px;
+}
+
+.tc-items-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.tc-items-table tbody tr:hover {
+    background: #f9fafb;
+}
+
+.tc-items-table .item-name {
+    font-size: 14px;
+    color: #1d2327;
+    font-weight: 600;
+}
+
+.tc-items-table .item-brand {
+    color: #6b7280;
+    font-size: 12px;
+    margin-top: 2px;
+}
+
+.tc-items-table .item-age {
+    color: #6b7280;
+    font-size: 12px;
+}
+
+.tc-items-table .item-value-bold {
+    font-weight: 600;
+}
+
+.tc-items-table .item-value-empty {
+    color: #9ca3af;
+}
+
+.tc-items-table .item-user-name {
+    font-weight: 500;
+}
+
+.tc-items-table .item-user-role {
+    color: #6b7280;
+    font-size: 12px;
+}
+
+.tc-items-table .category-icon {
+    font-size: 14px;
+    margin-right: 4px;
+}
+
+/* ========================================
+   徽章
+   ======================================== */
+.tc-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+/* 类别徽章 */
+.tc-badge-transportation { background: #dbeafe; color: #1e40af; }
+.tc-badge-electronics    { background: #ede9fe; color: #6d28d9; }
+.tc-badge-furniture      { background: #dcfce7; color: #15803d; }
+.tc-badge-clothing       { background: #ffedd5; color: #c2410c; }
+.tc-badge-food           { background: #fce7f3; color: #be185d; }
+.tc-badge-books          { background: #ccfbf1; color: #0f766e; }
+.tc-badge-sports         { background: #e0f2fe; color: #0369a1; }
+.tc-badge-pets           { background: #fef3c7; color: #b45309; }
+.tc-badge-other          { background: #f3f4f6; color: #4b5563; }
+
+/* 状态徽章 */
+.tc-badge-active    { background: #dcfce7; color: #166534; }
+.tc-badge-inactive  { background: #fef9c3; color: #854d0e; }
+.tc-badge-disposed  { background: #f3f4f6; color: #6b7280; }
+
+/* ========================================
+   操作按钮
+   ======================================== */
+.tc-actions-group {
+    display: flex;
+    gap: 6px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.tc-btn {
+    margin: 0 !important;
+    white-space: nowrap;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+    min-width: auto;
+    border-radius: 5px;
+    transition: all 0.2s;
+    border: 1px solid #d1d5db;
+    background: #fff;
+    color: #374151;
+    cursor: pointer;
+}
+
+.tc-btn:hover {
+    background: #f9fafb;
+    border-color: #9ca3af;
+    color: #111827;
+}
+
+.tc-btn-edit {
+    border-color: #2271b1;
+    color: #2271b1;
+}
+
+.tc-btn-edit:hover {
+    background: #2271b1;
+    color: #fff;
+}
+
+.tc-btn-view {
+    border-color: #2e7d32;
+    color: #2e7d32;
+}
+
+.tc-btn-view:hover {
+    background: #2e7d32;
+    color: #fff;
+}
+
+.tc-btn-delete {
+    border-color: #c62828;
+    color: #c62828;
+}
+
+.tc-btn-delete:hover {
+    background: #c62828;
+    color: #fff;
+}
+
+/* ========================================
+   空状态
+   ======================================== */
+.tc-empty-state {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.tc-empty-state-icon {
+    font-size: 48px;
+    color: #d1d5db;
+    display: block;
+    margin-bottom: 16px;
+}
+
+.tc-empty-state-text {
+    font-size: 16px;
+    color: #6b7280;
+    margin-bottom: 20px;
+}
+
+.tc-empty-state-help {
+    background: #f9fafb;
+    padding: 20px;
+    border-radius: 8px;
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: left;
+    border: 1px solid #e5e7eb;
+}
+
+.tc-empty-state-help h3 {
+    margin-top: 0;
+    color: #1d2327;
+}
+
+.tc-empty-state-help ol {
+    padding-left: 20px;
+    color: #4b5563;
+}
+
+.tc-empty-state-help li {
+    margin-bottom: 6px;
+}
+
+/* ========================================
+   分页
+   ======================================== */
+.tc-filter-bar .tablenav-pages {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #f0f0f1;
+}
+
+.tc-filter-bar .tablenav-pages .displaying-num {
+    font-size: 12px;
+    color: #6b7280;
+    margin-right: 16px;
+}
+
+/* ========================================
+   响应式设计
+   ======================================== */
+@media screen and (max-width: 1200px) {
+    .tc-filter-row {
+        flex-wrap: wrap;
+    }
+
+    .tc-filter-row input[type="text"] {
+        width: 180px;
+    }
+
+    .tc-filter-actions {
+        margin-left: 0;
+    }
+}
+
+@media screen and (max-width: 960px) {
+    .tc-items-table {
+        display: block;
+        overflow-x: auto;
+    }
+}
+
+@media screen and (max-width: 782px) {
+    .tc-filter-bar {
+        padding: 12px 16px;
+    }
+
+    .tc-filter-row {
+        gap: 8px;
+    }
+
+    .tc-filter-row select,
+    .tc-filter-row input[type="text"] {
+        height: 40px;
+        line-height: 40px;
+        font-size: 14px;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .tc-filter-actions {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .tc-items-table thead th,
+    .tc-items-table tbody td {
+        padding: 12px 10px;
+    }
+
+    .tc-actions-group {
+        gap: 4px !important;
+    }
+
+    .tc-btn {
+        font-size: 11px;
+        padding: 4px 8px;
+    }
+}
+
+/* Standalone plugin admin section styles */
+.time-capsule-admin-section {
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+    margin: 20px 0;
+    padding: 20px;
+}
+
+.time-capsule-admin-section h2 {
+    margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.time-capsule-admin-section h3 {
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.time-capsule-admin-section table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+}
+
+.time-capsule-admin-section table th,
+.time-capsule-admin-section table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.time-capsule-admin-section table th {
+    background: #f9f9f9;
+    font-weight: 600;
+}
+
+.time-capsule-admin-section .description {
+    color: #666;
+    font-style: italic;
+    margin-top: 5px;
+}
+
+.time-capsule-admin-section .button {
+    margin-right: 10px;
+}
+
+/* 模态框样式 */
+.tc-modal {
+    display: none;
+    position: fixed;
+    z-index: 100000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.tc-modal-content {
+    position: relative;
+    background-color: #fff;
+    margin: 5% auto;
+    padding: 0;
+    width: 60%;
+    max-width: 700px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    max-height: 80vh;
+    overflow: hidden;
+}
+
+.tc-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+    border-radius: 8px 8px 0 0;
+}
+
+.tc-modal-header h3 {
+    margin: 0;
+    font-size: 18px;
+    color: #1d2327;
+}
+
+.tc-modal-close {
+    font-size: 24px;
+    font-weight: bold;
+    color: #666;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0 5px;
+}
+
+.tc-modal-close:hover {
+    color: #000;
+}
+
+.tc-modal-body {
+    padding: 20px;
+    max-height: 50vh;
+    overflow-y: auto;
+}
+
+.tc-modal-footer {
+    padding: 15px 20px;
+    border-top: 1px solid #dee2e6;
+    background: #f8f9fa;
+    text-align: right;
+    border-radius: 0 0 8px 8px;
+}
+
+.tc-modal-footer .button {
+    margin-left: 10px;
+}
+
+@media (max-width: 782px) {
+    .tc-modal-content {
+        width: 95%;
+        margin: 10% auto;
+    }
+}
+
+/* 按钮样式 */
+.act-btn {
+    height: 36px;
+    line-height: 34px;
+    padding: 0 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s;
+    border: 1px solid #d1d5db;
+    background: #fff;
+    color: #374151;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.act-btn:hover {
+    background: #f6f7f7;
+    border-color: #93969f;
+}
+
+.act-btn-primary {
+    background: #2271b1;
+    border-color: #2271b1;
+    color: #fff;
+}
+
+.act-btn-primary:hover {
+    background: #135e96;
+    border-color: #135e96;
+    color: #fff;
+}
+
+.act-btn-secondary {
+    background: #fff;
+    border-color: #d1d5db;
+    color: #374151;
+}
+
+.act-btn-secondary:hover {
+    background: #f6f7f7;
+    border-color: #93969f;
+}
+
+.act-btn-delete {
+    border-color: #c62828;
+    color: #c62828;
+}
+
+.act-btn-delete:hover {
+    background: #c62828;
+    color: #fff;
+}
+
+.act-btn-sm {
+    height: auto;
+    padding: 5px 10px;
+    font-size: 12px;
+    line-height: 1.4;
+    white-space: nowrap;
+    min-width: auto;
+    width: auto;
+}
+
+.act-btn-edit {
+    border-color: #2271b1;
+    color: #2271b1;
+}
+
+.act-btn-edit:hover {
+    background: #2271b1;
+    color: #fff;
+}
+
+.act-btn-view {
+    border-color: #2e7d32;
+    color: #2e7d32;
+}
+
+.act-btn-view:hover {
+    background: #2e7d32;
+    color: #fff;
+}
